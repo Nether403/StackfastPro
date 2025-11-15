@@ -1,0 +1,85 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Export Output Snapshots > Export metadata > should include consistent metadata structure > export-metadata-structure 1`] = `
+{
+  "hasGeneratedAt": true,
+  "hasRecipeOrder": true,
+  "recipeOrderLength": 2,
+  "version": "1.0.0",
+}
+`;
+
+exports[`Export Output Snapshots > Next.js + Prisma + Postgres stack > should generate consistent .env.example > nextjs-prisma-postgres-env-example 1`] = `
+"# Environment Variables
+# Copy this file to .env.local and fill in your actual values
+
+# Notes:
+# - Replace DATABASE_URL with your actual PostgreSQL connection string
+
+DATABASE_URL=postgresql://user:password@localhost:5432/mydb?schema=public
+"
+`;
+
+exports[`Export Output Snapshots > Next.js + Prisma + Postgres stack > should generate consistent README.md structure > nextjs-prisma-postgres-readme-headers 1`] = `
+[
+  "# Next.js Application",
+  "## Overview",
+  "## Prerequisites",
+  "## Installation & Commands",
+  "## Environment Variables",
+  "## Documentation",
+]
+`;
+
+exports[`Export Output Snapshots > Next.js + Prisma + Postgres stack > should generate consistent export-log.json > nextjs-prisma-postgres-export-log-structure 1`] = `
+{
+  "appliedRecipeIds": [
+    "nextjs-base",
+    "nextjs-prisma-postgres",
+  ],
+  "appliedRecipesCount": 2,
+  "skippedRecipesCount": 0,
+  "warningsCount": 0,
+}
+`;
+
+exports[`Export Output Snapshots > Next.js + Prisma + Postgres stack > should generate consistent package.json > nextjs-prisma-postgres-package-structure 1`] = `
+{
+  "hasDependencies": [
+    "@prisma/client",
+    "next",
+    "react",
+    "react-dom",
+  ],
+  "hasDevDependencies": [
+    "@types/node",
+    "@types/react",
+    "@types/react-dom",
+    "eslint",
+    "eslint-config-next",
+    "prisma",
+    "typescript",
+  ],
+  "hasEngines": true,
+  "hasScripts": [
+    "build",
+    "db:generate",
+    "db:migrate",
+    "db:push",
+    "db:studio",
+    "dev",
+    "lint",
+    "start",
+  ],
+}
+`;
+
+exports[`Export Output Snapshots > README with warnings > should include Caveats section when warnings present > readme-with-warnings-caveats-section 1`] = `
+"## Caveats
+
+Please note the following:
+
+- **This configuration may have compatibility issues**
+- **Consider adding a database for production use**
+"
+`;

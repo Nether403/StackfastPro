@@ -135,3 +135,16 @@ export {
   isWorkerReq,
   isWorkerRes,
 } from './worker';
+
+// Suggestion types
+export type {
+  Suggestion,
+  SuggestionPriority,
+  SuggestionAction,
+} from './suggestion';
+export {
+  SuggestionSchema,
+  SuggestionPrioritySchema,
+  SuggestionActionSchema,
+  isSuggestion,
+} from './suggestion';

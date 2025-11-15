@@ -79,8 +79,8 @@ All tasks must use these exact category IDs consistently:
   - _Requirements: R13_
 
 
-- [ ] 4. Rules Engine Implementation
-- [ ] 4.1 Create synchronous rules engine
+- [x] 4. Rules Engine Implementation
+- [x] 4.1 Create synchronous rules engine
   - Implement rule evaluation logic for all rule types
   - Create score calculator with deterministic algorithm (base 50, +40 max bonus, -70 max penalty)
   - Implement capabilityCompat cap at +12 per stack (sum of all capabilityCompat weights)
@@ -89,7 +89,7 @@ All tasks must use these exact category IDs consistently:
   - Score calculation sums Diagnostic.weight, not diagnostic types
   - _Requirements: R4, R6, R11_
 
-- [ ] 4.2 Create Web Worker wrapper
+- [x] 4.2 Create Web Worker wrapper
   - Guard Worker creation with `typeof window !== 'undefined' && 'Worker' in window` to avoid SSR/runtime errors
   - Implement rules-engine.worker.ts with RPC message handling (receives {id, type, payload}, returns {id, ok, result/error})
   - Create makeRulesWorker() function with request ID tracking (Map-based, no onmessage clobbering)
@@ -97,7 +97,7 @@ All tasks must use these exact category IDs consistently:
   - Implement Worker warm-up with fallback: `typeof requestIdleCallback !== 'undefined' ? requestIdleCallback : (cb) => setTimeout(cb, 1)`
   - _Requirements: R11_
 
-- [ ] 4.3 Implement fallback to main thread
+- [x] 4.3 Implement fallback to main thread
   - Create evaluateRulesSync() for main-thread execution
   - Implement evaluateRulesWithFallback() with try-catch
   - In SSR or unsupported browsers, always use evaluateRulesSync
@@ -105,8 +105,8 @@ All tasks must use these exact category IDs consistently:
   - _Requirements: R11_
 
 
-- [ ] 5. State Management and Core Hooks
-- [ ] 5.1 Create React Context providers
+- [x] 5. State Management and Core Hooks
+- [x] 5.1 Create React Context providers
   - Implement SelectionsProvider for tool selections
   - Implement EvaluationProvider for rules evaluation state
   - Implement SuggestionsProvider for smart suggestions
@@ -114,14 +114,14 @@ All tasks must use these exact category IDs consistently:
   - Split into focused providers to minimize re-renders
   - _Requirements: R1, R12_
 
-- [ ] 5.2 Create selection management hook
+- [x] 5.2 Create selection management hook
   - Implement useStackSelection() with cardinality enforcement at UI layer
   - Add selection validation preventing invalid multi-selections
   - Implement localStorage persistence (client-only, not accessed during SSR)
   - Add Import/Export selections as JSON
   - _Requirements: R1, R2, R12_
 
-- [ ] 5.3 Create rules evaluation hook
+- [x] 5.3 Create rules evaluation hook
   - Implement useRulesEngine() with async evaluation using useEffect (NOT useMemo)
   - Use sequence token (useRef counter) to prevent race conditions and discard stale results
   - Add debouncing for rapid selections (100ms) using debounced callback
@@ -130,14 +130,14 @@ All tasks must use these exact category IDs consistently:
   - _Requirements: R4, R11_
 
 
-- [ ] 6. UI Components
-- [ ] 6.1 Create base UI components from shadcn/ui
+- [x] 6. UI Components
+- [x] 6.1 Create base UI components from shadcn/ui
   - Add button, card, dialog, badge, collapsible components
   - Configure Tailwind theme with proper contrast ratios (WCAG 2.1 AA)
   - Add focus states and keyboard navigation styles
   - _Requirements: R10, R11_
 
-- [ ] 6.2 Implement CategorySection component
+- [x] 6.2 Implement CategorySection component
   - Create collapsible category header with expand/collapse
   - Implement tool selector with radio buttons for exactly-one/at-most-one cardinality
   - Display inline diagnostics (conflicts/synergies) from Diagnostic.cta data
@@ -145,7 +145,7 @@ All tasks must use these exact category IDs consistently:
   - Show selected tool count when collapsed
   - _Requirements: R1, R2, R8, R11_
 
-- [ ] 6.3 Implement ToolSelector component
+- [x] 6.3 Implement ToolSelector component
   - Create radio group for single-selection categories
   - Display tool name, description, and metadata
   - Show hover tooltip with additional details
@@ -153,14 +153,14 @@ All tasks must use these exact category IDs consistently:
   - Add documentation links (docsUrl)
   - _Requirements: R1, R9_
 
-- [ ] 6.4 Implement CompatibilityScore component
+- [x] 6.4 Implement CompatibilityScore component
   - Display overall score with visual meter (color-coded: red <50, yellow 50-75, green >75)
   - Create expandable breakdown showing bonuses and penalties from Diagnostic.weight
   - Add ARIA live region for score updates
   - Show score calculation explanation with rule provenance
   - _Requirements: R4, R11_
 
-- [ ] 6.5 Implement SmartSuggestion component
+- [x] 6.5 Implement SmartSuggestion component
   - Create suggestion card with priority badge (High/Med/Low)
   - Display reason for suggestion
   - Add Accept and Dismiss buttons
@@ -168,14 +168,14 @@ All tasks must use these exact category IDs consistently:
   - Handle suggestion acceptance: check if tool already selected to avoid duplicates
   - _Requirements: R5, R11_
 
-- [ ] 6.6 Implement DiagnosticList component
+- [x] 6.6 Implement DiagnosticList component
   - Display conflicts, synergies, requirements, and coverage diagnostics
   - Show "Fix it" button for requirement errors using Diagnostic.cta data (expands required category)
   - Color-code by diagnostic level
   - Include rule provenance (ruleId, ruleVersion)
   - _Requirements: R4, R6_
 
-- [ ] 6.7 Implement StackBuilder main container
+- [x] 6.7 Implement StackBuilder main container
   - Orchestrate all child components
   - Display compatibility score at top
   - Show smart suggestions below score
@@ -185,8 +185,8 @@ All tasks must use these exact category IDs consistently:
   - _Requirements: R1, R10_
 
 
-- [ ] 7. Suggestion Engine
-- [ ] 7.1 Implement suggestion rules (TypeScript-based)
+- [x] 7. Suggestion Engine
+- [x] 7.1 Implement suggestion rules (TypeScript-based)
   - Create src/data/suggestions.ts with 5 baseline suggestion rules as code-based functions:
     1. Frontend→Database (high priority)
     2. Database→ORM (high priority, matches DB type)
@@ -199,14 +199,14 @@ All tasks must use these exact category IDs consistently:
   - Use canonical category IDs consistently
   - _Requirements: R5_
 
-- [ ] 7.2 Create useSuggestions hook
+- [x] 7.2 Create useSuggestions hook
   - Implement suggestion generation based on current selections (synchronous, use useMemo)
   - Handle suggestion acceptance with category expansion and tool pre-selection
   - Implement suggestion dismissal
   - _Requirements: R5_
 
-- [ ] 8. Export System
-- [ ] 8.1 Create export recipes (TypeScript modules)
+- [x] 8. Export System
+- [x] 8.1 Create export recipes (TypeScript modules)
   - Create src/data/recipes/nextjs-base.ts for Next.js base configuration
   - Create src/data/recipes/nextjs-prisma-postgres.ts for Next.js + Prisma + Postgres
   - Create src/data/recipes/nextjs-clerk.ts for Next.js + Clerk authentication
@@ -216,7 +216,7 @@ All tasks must use these exact category IDs consistently:
   - Make nameGenerator optional (defaults to "stackfast-app")
   - _Requirements: R7_
 
-- [ ] 8.2 Implement recipe matcher and merger
+- [x] 8.2 Implement recipe matcher and merger
   - Create recipe matching logic based on tool selections (calls appliesWhen for each recipe)
   - Implement deterministic recipe ordering: Frontend→Hosting→Database→ORM→Auth→Payments→Email→Storage→Styling
   - Implement merge strategy for package.json: deep merge with last-wins for conflicts, most restrictive for engines
@@ -226,26 +226,26 @@ All tasks must use these exact category IDs consistently:
   - Generate export metadata (recipeOrder, version, generatedAt)
   - _Requirements: R7_
 
-- [ ] 8.3 Implement file generators
+- [x] 8.3 Implement file generators
   - Create package.json generator with dependency version policy (caret ranges by default)
   - Create .env.example generator
   - Create README.md generator with sections: Overview, Prerequisites, Install & Commands (ordered), Environment Variables, Caveats, Links to Documentation
   - Generate config files from templates (prisma/schema.prisma, next.config.ts, tailwind.config.js)
   - _Requirements: R7_
 
-- [ ] 8.4 Implement export log generation
+- [x] 8.4 Implement export log generation
   - Create export-log.json with applied recipes (id, version, files), skipped recipes with reasons
   - Include warnings from diagnostics to log
   - Add export-log.json to files array in export
   - _Requirements: R7_
 
-- [ ] 8.5 Create archive generator
+- [x] 8.5 Create archive generator
   - Implement lazy-loaded ZIP generation using dynamic import: `const JSZip = (await import('jszip')).default`
   - Add TAR fallback for MVP (or keep TAR-only initially)
   - Handle export failure with missing recipe suggestions (list missing recipe keys, suggest nearest supported combination)
   - _Requirements: R7_
 
-- [ ] 8.6 Implement ExportDialog component
+- [x] 8.6 Implement ExportDialog component
   - Create modal with export preview
   - Show export log and warnings
   - Add format selection (ZIP/TAR)
@@ -254,8 +254,8 @@ All tasks must use these exact category IDs consistently:
   - _Requirements: R7_
 
 
-- [ ] 9. Testing Implementation
-- [ ] 9.1 Unit tests - Rules Engine
+- [x] 9. Testing Implementation
+- [x] 9.1 Unit tests - Rules Engine
   - Test each rule type: mutualExclusiveCategory, hardConflict, requiresTool, synergy, capabilityCompat, categoryCoverage
   - Test score calculation with known inputs (base 50, caps: +40 bonus, -70 penalty)
   - Test capabilityCompat bonus cap at +12 per stack
@@ -263,14 +263,14 @@ All tasks must use these exact category IDs consistently:
   - Verify diagnostics include ruleId and ruleVersion for provenance
   - _Requirements: R14_
 
-- [ ] 9.2 Unit tests - Suggestion Engine
+- [x] 9.2 Unit tests - Suggestion Engine
   - Test each suggestion rule condition: Frontend→Database, Database→ORM, Next.js→Vercel, Next.js→Tailwind, Auth+Database→Payments
   - Test priority assignment (High/Medium/Low)
   - Test suggestion generation with various tool selections
   - Test safety guards for undefined properties (e.g., supports.dbs)
   - _Requirements: R14_
 
-- [ ] 9.3 Unit tests - Export Generator
+- [x] 9.3 Unit tests - Export Generator
   - Test recipe matching logic for supported stacks
   - Test deterministic recipe ordering (Frontend→Hosting→Database→ORM→Auth→Payments→Email→Storage→Styling)
   - Test package.json generation with caret version policy
@@ -278,7 +278,7 @@ All tasks must use these exact category IDs consistently:
   - Verify export log accuracy (applied/skipped recipes, warnings)
   - _Requirements: R14_
 
-- [ ] 9.4 Snapshot tests - Export Outputs
+- [x] 9.4 Snapshot tests - Export Outputs
   - Snapshot test package.json for Next.js + Prisma + Postgres stack
   - Snapshot test .env.example files
   - Snapshot test README.md with/without warnings
@@ -286,21 +286,21 @@ All tasks must use these exact category IDs consistently:
   - Verify deterministic output (same selections → same export)
   - _Requirements: R14_
 
-- [ ] 9.5 Integration tests - User Flows
+- [x] 9.5 Integration tests - User Flows
   - Flow 1: Select tools → View diagnostics → Accept suggestion → Export
   - Flow 2: Try to violate cardinality → See prevention → Select valid tool
   - Flow 3: Select tool with requirement → See error → Click "Fix it" → Requirement satisfied
   - Flow 4: Export with warnings → See Caveats section in README and export-log.json
   - _Requirements: R14_
 
-- [ ] 9.6 Performance benchmarks
+- [x] 9.6 Performance benchmarks
   - Benchmark rule evaluation time for 10, 20, 40 tools
   - Verify <50ms on typical laptop, <100ms on mid-range mobile
   - Benchmark export generation time
   - Compare Worker vs main-thread performance
   - _Requirements: R11, R14_
 
-- [ ] 9.7 Accessibility tests
+- [x] 9.7 Accessibility tests
   - Run axe-core for WCAG 2.1 AA compliance
   - Test keyboard navigation flow and focus management
   - Verify ARIA attributes and live regions (score updates, validation messages)
@@ -308,8 +308,8 @@ All tasks must use these exact category IDs consistently:
   - _Requirements: R11, R14_
 
 
-- [ ] 10. Polish and Deployment
-- [ ] 10.1 Add final UI polish
+- [x] 10. Polish and Deployment
+- [x] 10.1 Add final UI polish
   - Implement loading states for async operations
   - Add error boundaries for graceful error handling
   - Implement toast notifications for user feedback
@@ -318,20 +318,20 @@ All tasks must use these exact category IDs consistently:
   - Add "Select a frontend framework to get started" hint when no tools selected
   - _Requirements: R12_
 
-- [ ] 10.2 Implement data freshness features
+- [x] 10.2 Implement data freshness features
   - Add Refresh catalog action
   - Display catalog version and last updated timestamp
   - Show staleness badges for pricing older than 90 days
   - _Requirements: R13_
 
-- [ ] 10.3 Configure build and deployment
+- [x] 10.3 Configure build and deployment
   - Optimize Vite build configuration
   - Configure environment variables for production
   - Set up Vercel deployment configuration
   - Add CSP headers for security
   - _Requirements: R10_
 
-- [ ] 10.4 Create documentation
+- [x] 10.4 Create documentation
   - Write README.md with setup instructions
   - Document catalog update process
   - Create contribution guidelines for adding tools/recipes
