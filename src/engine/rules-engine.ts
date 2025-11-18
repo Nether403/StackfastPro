@@ -11,7 +11,6 @@ import type {
   Rule,
   Diagnostic,
   EvaluationResult,
-  ScoreBreakdown,
   MutualExclusiveCategoryRule,
   HardConflictRule,
   RequiresToolRule,
@@ -19,6 +18,7 @@ import type {
   CapabilityCompatRule,
   CategoryCoverageRule,
 } from '@/types';
+import { calculateScore, applyCapabilityCompatCap } from './score-calculator';
 
 /**
  * Evaluate all rules against selected tools and generate diagnostics
@@ -59,7 +59,7 @@ export function evaluateRulesSync(
   applyCapabilityCompatCap(diagnostics);
   
   // Calculate score and breakdown
-  const breakdown = calculateScoreBreakdown(diagnostics);
+  const breakdown = calculateScore(diagnostics);
   
   const evaluationTimeMs = performance.now() - startTime;
   
@@ -237,74 +237,4 @@ function evaluateCategoryCoverage(
   }
 }
 
-/**
- * Apply capabilityCompat cap (+12 max per stack)
- * Sum all capabilityCompat weights and cap at +12
- */
-function applyCapabilityCompatCap(diagnostics: Diagnostic[]): void {
-  const capabilityCompatDiagnostics = diagnostics.filter(
-    d => d.ruleId?.includes('capability-compat')
-  );
-  
-  if (capabilityCompatDiagnostics.length === 0) {
-    return;
-  }
-  
-  const totalCapabilityCompatWeight = capabilityCompatDiagnostics.reduce(
-    (sum, d) => sum + (d.weight ?? 0),
-    0
-  );
-  
-  if (totalCapabilityCompatWeight > 12) {
-    // Scale down all capabilityCompat weights proportionally
-    const scaleFactor = 12 / totalCapabilityCompatWeight;
-    
-    for (const diagnostic of capabilityCompatDiagnostics) {
-      if (diagnostic.weight !== undefined) {
-        diagnostic.weight = Math.round(diagnostic.weight * scaleFactor);
-      }
-    }
-  }
-}
 
-/**
- * Calculate score breakdown from diagnostics
- * 
- * Algorithm:
- * - Base: 50
- * - Max Bonus: +40
- * - Max Penalty: -70
- * - Final Range: [0, 100]
- */
-function calculateScoreBreakdown(diagnostics: Diagnostic[]): ScoreBreakdown {
-  const base = 50;
-  
-  // Separate bonuses and penalties
-  const bonuses = diagnostics.filter(d => (d.weight ?? 0) > 0);
-  const penalties = diagnostics.filter(d => (d.weight ?? 0) < 0);
-  
-  // Calculate totals
-  const totalBonuses = bonuses.reduce((sum, d) => sum + (d.weight ?? 0), 0);
-  const totalPenalties = penalties.reduce((sum, d) => sum + (d.weight ?? 0), 0);
-  
-  // Apply caps
-  const cappedBonuses = Math.min(totalBonuses, 40);
-  const cappedPenalties = Math.max(totalPenalties, -70);
-  
-  // Calculate final score
-  const rawScore = base + cappedBonuses + cappedPenalties;
-  const total = Math.max(0, Math.min(100, rawScore));
-  
-  return {
-    base,
-    bonuses: bonuses.map(d => ({
-      reason: d.message,
-      weight: d.weight ?? 0,
-    })),
-    penalties: penalties.map(d => ({
-      reason: d.message,
-      weight: d.weight ?? 0,
-    })),
-    total,
-  };
-}

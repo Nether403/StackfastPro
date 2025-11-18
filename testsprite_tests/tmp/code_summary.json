@@ -1,0 +1,166 @@
+{
+  "tech_stack": [
+    "TypeScript",
+    "React 18",
+    "Vite",
+    "Tailwind CSS",
+    "Zod",
+    "Vitest",
+    "React Testing Library",
+    "Web Workers",
+    "JSZip"
+  ],
+  "features": [
+    {
+      "name": "Tool Selection System",
+      "description": "Allows users to select tools from 10 categories (Frontend, Runtime, Hosting, Database, ORM, Auth, Payments, Email, Storage, Styling) with cardinality enforcement and real-time validation",
+      "files": [
+        "src/components/StackBuilder.tsx",
+        "src/components/CategorySection.tsx",
+        "src/components/ToolSelector.tsx",
+        "src/hooks/useStackSelection.ts",
+        "src/context/SelectionsContext.tsx"
+      ]
+    },
+    {
+      "name": "Rules Engine",
+      "description": "Evaluates 30+ compatibility rules in real-time using Web Workers for performance. Supports conflict detection, synergy identification, requirement validation, and capability compatibility checking",
+      "files": [
+        "src/engine/rules-engine.ts",
+        "src/engine/rules-engine.worker.ts",
+        "src/engine/score-calculator.ts",
+        "src/engine/evaluate-with-fallback.ts",
+        "src/engine/worker-wrapper.ts",
+        "src/hooks/useRulesEngine.ts",
+        "src/context/EvaluationContext.tsx"
+      ]
+    },
+    {
+      "name": "Compatibility Scoring System",
+      "description": "Calculates compatibility scores (0-100) based on diagnostics with base 50, max +40 bonus, max -70 penalty. Includes score breakdown visualization with bonuses and penalties",
+      "files": [
+        "src/engine/score-calculator.ts",
+        "src/components/CompatibilityScore.tsx"
+      ]
+    },
+    {
+      "name": "Smart Suggestions Engine",
+      "description": "Provides context-aware tool recommendations based on current selections with priority levels (High, Medium, Low). Includes suggestion dismissal with 5-second undo functionality",
+      "files": [
+        "src/data/suggestions.ts",
+        "src/components/SmartSuggestion.tsx",
+        "src/hooks/useSuggestions.ts",
+        "src/context/SuggestionsContext.tsx"
+      ]
+    },
+    {
+      "name": "Diagnostic System",
+      "description": "Displays real-time compatibility diagnostics with severity levels (error, warning, info, success) and actionable CTAs. Includes 'Fix it' buttons for automated issue resolution",
+      "files": [
+        "src/components/DiagnosticList.tsx",
+        "src/types/diagnostic.ts"
+      ]
+    },
+    {
+      "name": "Export System",
+      "description": "Generates working project configurations using recipe-based templates. Exports include package.json, .env.example, README.md, config files, and export-log.json in ZIP format",
+      "files": [
+        "src/lib/export-generator.ts",
+        "src/lib/recipe-matcher.ts",
+        "src/lib/archive-generator.ts",
+        "src/lib/export-log-generator.ts",
+        "src/components/ExportDialog.tsx",
+        "src/hooks/useExport.ts",
+        "src/context/ExportContext.tsx"
+      ]
+    },
+    {
+      "name": "Recipe System",
+      "description": "TypeScript-based recipe definitions for generating project configurations. Includes deterministic recipe ordering and merge strategies (create, append, patch)",
+      "files": [
+        "src/data/recipes/index.ts",
+        "src/data/recipes/nextjs-base.ts",
+        "src/data/recipes/nextjs-prisma-postgres.ts",
+        "src/data/recipes/nextjs-clerk.ts",
+        "src/data/recipes/stripe-integration.ts",
+        "src/types/recipe.ts"
+      ]
+    },
+    {
+      "name": "Template System",
+      "description": "Generates export files including package.json, .env.example, README.md, and config files with proper formatting and merge strategies",
+      "files": [
+        "src/templates/package-json.ts",
+        "src/templates/env-example.ts",
+        "src/templates/readme.ts",
+        "src/templates/config-files/index.ts"
+      ]
+    },
+    {
+      "name": "Catalog Loader",
+      "description": "Loads and caches static catalog data (tools, categories, rules) from JSON files with 24-hour cache expiration and version management",
+      "files": [
+        "src/lib/catalog-loader.ts",
+        "src/types/catalog.ts",
+        "public/catalog/v1/manifest.json",
+        "public/catalog/v1/tools.json",
+        "public/catalog/v1/categories.json",
+        "public/catalog/v1/rules.json"
+      ]
+    },
+    {
+      "name": "Category Management",
+      "description": "Manages 10 tool categories with cardinality rules (exactly-one, at-most-one, zero-or-one), expansion/collapse state, and required/optional designation",
+      "files": [
+        "src/components/CategorySection.tsx",
+        "src/types/category.ts"
+      ]
+    },
+    {
+      "name": "Error Handling",
+      "description": "Comprehensive error boundaries for graceful error recovery, Worker error fallback to main thread, and user-facing error messages with retry functionality",
+      "files": [
+        "src/components/ErrorBoundary.tsx",
+        "src/engine/evaluate-with-fallback.ts"
+      ]
+    },
+    {
+      "name": "Toast Notifications",
+      "description": "User feedback system for actions like suggestion acceptance, data clearing, and catalog refresh using Radix UI Toast",
+      "files": [
+        "src/hooks/use-toast.ts",
+        "src/components/ui/toaster.tsx",
+        "src/components/ui/toast.tsx"
+      ]
+    },
+    {
+      "name": "UI Components Library",
+      "description": "Reusable UI components built with Radix UI primitives and Tailwind CSS including buttons, dialogs, collapsibles, tooltips, and toasts",
+      "files": [
+        "src/components/ui/button.tsx",
+        "src/components/ui/dialog.tsx",
+        "src/components/ui/collapsible.tsx",
+        "src/components/ui/tooltip.tsx",
+        "src/components/ui/toast.tsx",
+        "src/components/ui/toaster.tsx"
+      ]
+    },
+    {
+      "name": "Local Storage Persistence",
+      "description": "Persists user selections and catalog cache in browser localStorage with clear functionality",
+      "files": [
+        "src/hooks/useStackSelection.ts",
+        "src/lib/catalog-loader.ts"
+      ]
+    },
+    {
+      "name": "Responsive Layout",
+      "description": "Mobile-first responsive design with grid layout adapting to mobile, tablet, and desktop viewports",
+      "files": [
+        "src/components/StackBuilder.tsx",
+        "src/index.css",
+        "tailwind.config.js"
+      ]
+    }
+  ]
+}

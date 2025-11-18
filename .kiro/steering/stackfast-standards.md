@@ -442,6 +442,7 @@ interface SuggestionRule {
 2. Check related requirements in `requirements.md`
 3. Review design patterns in `design.md`
 4. Check this steering doc for standards
+5. Review any code examples in `IMPLEMENTATION_GAPS.md`
 
 ### During Implementation
 1. Write types first (in `src/types/`)
@@ -449,14 +450,55 @@ interface SuggestionRule {
 3. Implement functionality third
 4. Run tests and fix issues
 5. Check diagnostics with `getDiagnostics` tool
+6. Verify with actual output (see Verification Standards below)
 
 ### After Completing a Task
 1. Run all tests: `npm test`
 2. Check for type errors: `npm run type-check`
 3. Verify accessibility: Manual keyboard navigation
-4. Update task checkbox in `tasks.md`
-5. Create task completion document in `docs\build\` folder
-6. Commit with descriptive message
+4. **Verify actual output** (not just state/props)
+5. Update task checkbox in `tasks.md`
+6. Create task completion document in `docs\build\` folder
+7. Commit with descriptive message
+
+### Verification Standards
+
+**CRITICAL**: Never mark a task complete based on assumptions. Always verify with actual output.
+
+#### ✅ Good Verification (Actual Output)
+- Screenshot of rendered UI showing the feature working
+- Screenshot of generated text showing correct content
+- Console output showing no errors during operation
+- Test results showing all assertions pass
+- Browser DevTools showing correct behavior
+
+#### ❌ Bad Verification (Assumptions)
+- "The code looks right" (doesn't prove it works)
+- "It's in the state" (doesn't prove UI renders it)
+- "The component receives props" (doesn't prove it displays them)
+- "It should work because..." (not evidence)
+
+#### Verification Checklist
+Before marking any task complete:
+- [ ] I have seen the actual output/UI/behavior (not just state/props/data)
+- [ ] I have captured evidence (screenshot, test output, console log)
+- [ ] I have completed all prerequisite steps needed to reach verification
+- [ ] I have solved any blockers encountered (not just documented them)
+- [ ] I have not made assumptions about functionality working
+- [ ] I have evidence that would convince a skeptical reviewer
+
+#### When to Ask for Help
+Ask for guidance when:
+- **Genuine technical blocker**: Something is broken that prevents verification
+- **Unclear requirements**: Task description is ambiguous
+- **Missing dependencies**: External services required but not available
+- **Environment issues**: Dev server won't start, build fails
+
+**Do NOT ask for help when:**
+- Verification requires multiple steps (just do them)
+- You need to fill in forms or navigate through UI (just do it)
+- You need to implement a prerequisite feature (implement it)
+- The task requires extra effort (put in the effort)
 
 ### Task Completion Documentation
 After completing a task (when all subtasks are done), create a brief overview document in `docs\build\`:
@@ -491,11 +533,160 @@ After completing a task (when all subtasks are done), create a brief overview do
 
 **Keep it concise**: 1-2 paragraphs max per section. This is a quick reference, not detailed documentation.
 
+## Implementation Roadmap
+
+### 4-Week Execution Plan
+
+**Current Status**: 30% Complete (Foundation)
+- ✅ Project setup, types, and data layer complete
+- ❌ Core engine logic (rules, scoring) NOT implemented
+- ❌ State management and UI wiring NOT implemented
+- ❌ Suggestion and export systems NOT implemented
+- ❌ Testing NOT implemented
+
+**Critical Path**: Rules Engine → Score Calculator → State Management → UI Wiring → Export System
+
+### Week-by-Week Goals
+
+**Week 1: Core Engine (CRITICAL)**
+- Goal: Make the rules engine functional
+- Deliverables: Rules evaluation, score calculation, Worker integration, basic state management
+- Success: User can select tools and see real-time compatibility score
+
+**Week 2: UI Integration (HIGH)**
+- Goal: Wire up the UI to display real data
+- Deliverables: Complete state management, wire all components, responsive design
+- Success: Full UI is interactive with diagnostics and score breakdown
+
+**Week 3: Complete Features (HIGH)**
+- Goal: End-to-end user journey
+- Deliverables: Suggestion engine, export recipes, file generators, archive generation
+- Success: Complete user journey from selection to export works
+
+**Week 4: Quality & Launch (MEDIUM)**
+- Goal: Production-ready application
+- Deliverables: Comprehensive tests, accessibility verification, performance optimization
+- Success: 80%+ coverage, WCAG 2.1 AA compliant, <50ms evaluation
+
+### Daily Workflow
+
+**Every Day:**
+1. Check current day in `tasks.md` (e.g., Week 1, Day 2)
+2. Read morning tasks and implement
+3. Read afternoon tasks and implement
+4. Run tests after each implementation
+5. Update progress and commit
+
+**Finding Your Place:**
+- Open `.kiro/specs/stackfast-full-stack-builder/tasks.md`
+- Scroll to "Week-by-Week Implementation Guide"
+- Find your current week and day
+- Follow the morning/afternoon task breakdown
+
+## Success Principles (From Lessons Learned)
+
+### 1. Simplicity First
+**Principle**: Choose the simplest solution that works. Don't add complexity "just in case."
+
+**Why**: StackFast-101 failed due to over-engineering (full backend when client-side would work).
+
+**Apply**: 
+- No backend, no database, no API layer
+- Static JSON files, not dynamic queries
+- Web Workers for performance, not server calls
+
+### 2. Incremental Progress
+**Principle**: Finish one task completely before starting the next. Half-done features are technical debt.
+
+**Why**: StackFast-101 had many incomplete features that blocked other work.
+
+**Apply**:
+- Complete all subtasks before marking task done
+- Test each piece as you build it
+- Verify with actual output, not assumptions
+
+### 3. Test Everything
+**Principle**: Verify with actual output, not assumptions. If you wouldn't trust your own evidence, it's not sufficient.
+
+**Why**: StackFast-101 had weak testing, bugs discovered by users.
+
+**Apply**:
+- Write tests alongside implementation
+- Run tests after every change
+- See actual rendered output, not just state/props
+
+### 4. Focus on Core
+**Principle**: Say "no" to features outside MVP. Defer nice-to-haves to post-MVP.
+
+**Why**: StackFast-101 suffered from feature creep (10+ features, many incomplete).
+
+**Apply**:
+- Stick to 14 requirements in requirements.md
+- No dark mode, no presets, no undo/redo (except suggestion undo)
+- Complete core journey first: select → validate → export
+
+### 5. Quality Over Speed
+**Principle**: Do it right the first time. Fixing bugs later takes longer than preventing them.
+
+**Why**: StackFast-101 had production bugs due to rushed implementation.
+
+**Apply**:
+- Don't skip testing to "save time"
+- Don't assume code works without verification
+- Don't defer accessibility to "later"
+
+## Critical Mistakes to Avoid
+
+Based on StackFast-101's failure, NEVER:
+
+### ❌ 1. Over-Engineer the Architecture
+- **Don't**: Add backend, database, API layer "just in case"
+- **Do**: Keep it client-side only with static JSON
+
+### ❌ 2. Allow Feature Creep
+- **Don't**: Add features outside the 14 requirements
+- **Do**: Complete MVP first, then consider additions
+
+### ❌ 3. Leave Features Incomplete
+- **Don't**: Start new tasks before finishing current ones
+- **Do**: Mark tasks complete only when all subtasks done
+
+### ❌ 4. Skip Testing
+- **Don't**: Assume code works without tests
+- **Do**: Write tests alongside implementation
+
+### ❌ 5. Ignore Requirements
+- **Don't**: Implement based on assumptions
+- **Do**: Read requirements.md before each task
+
+### ❌ 6. Rush Implementation
+- **Don't**: Skip verification to "save time"
+- **Do**: Verify with actual output, not state inspection
+
 ## Reference Documents
 
+### Specification Documents (Official)
 When implementing, always refer to:
-- `.kiro/specs/stackfast-full-stack-builder/requirements.md` - What to build
-- `.kiro/specs/stackfast-full-stack-builder/design.md` - How to build it
-- `.kiro/specs/stackfast-full-stack-builder/tasks.md` - Step-by-step tasks
-- `.kiro/specs/stackfast-full-stack-builder/CHANGELOG.md` - Recent decisions
+- `.kiro/specs/stackfast-full-stack-builder/requirements.md` - What to build (14 requirements)
+- `.kiro/specs/stackfast-full-stack-builder/design.md` - How to build it (architecture)
+- `.kiro/specs/stackfast-full-stack-builder/tasks.md` - When to build it (4-week roadmap)
+- `.kiro/specs/stackfast-full-stack-builder/CHANGELOG.md` - Why decisions were made
+
+### Planning Documents (Reference)
+For context and detailed guidance:
+- `START_HERE.md` - Entry point with decision tree
+- `FORWARD_PLAN.md` - Strategic 4-week implementation plan
+- `IMPLEMENTATION_GAPS.md` - Detailed system-by-system gap analysis
+- `QUICK_START_GUIDE.md` - Day-by-day tactical execution guide
+- `LESSONS_LEARNED.md` - Why StackFast-101 failed and how to avoid it
+- `VISUAL_ROADMAP.md` - Visual representation of the journey
+- `NAVIGATION_GUIDE.md` - Quick reference for finding what you need
+
+### Quick Navigation
+- **Need to start?** → `tasks.md` (Week 1, Day 1)
+- **Need code examples?** → `IMPLEMENTATION_GAPS.md`
+- **Need daily guidance?** → `QUICK_START_GUIDE.md`
+- **Need big picture?** → `FORWARD_PLAN.md`
+- **Need to avoid mistakes?** → `LESSONS_LEARNED.md`
+- **Need to find something?** → `NAVIGATION_GUIDE.md`
 

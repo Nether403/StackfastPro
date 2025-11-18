@@ -1,0 +1,29 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:5174",
+  "executionArgs": {
+    "projectName": "StackfastPro",
+    "projectPath": "F:\\StackfastPro",
+    "testIds": [
+      "TC001",
+      "TC002",
+      "TC003",
+      "TC004",
+      "TC005",
+      "TC006",
+      "TC007",
+      "TC008",
+      "TC009",
+      "TC010",
+      "TC011",
+      "TC012"
+    ],
+    "additionalInstruction": "",
+    "envs": {
+      "API_KEY": "sk-user-BLHO6MdQZI18EOI9yxZL7YxYclmjWs50UT3CAEYt_c3KuWURLOSB0HSlC2_2ngwCUBL5-H0GjzjUQfkbtZgQMNMrnY72jRTbUht5WyDWom31uhKCH2WMbzt-ELRw0d6qjGg"
+    }
+  },
+  "proxy": "http://7f44698f-f520-4117-afdf-e1b29e91e819:iMCHEDpHEysycS8obObPFY1gocc0wX1Z@tun.testsprite.com:8080"
+}

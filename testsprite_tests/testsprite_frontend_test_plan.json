@@ -1,0 +1,438 @@
+[
+  {
+    "id": "TC001",
+    "title": "Tool Selection Validity per Category Cardinality Rules",
+    "description": "Verify users can select tools adhering to category cardinality rules: exactly-one, at-most-one, zero-or-one without invalid selections.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Open the application and navigate to the tool selection interface."
+      },
+      {
+        "type": "action",
+        "description": "Attempt to select zero tools in an exactly-one category."
+      },
+      {
+        "type": "assertion",
+        "description": "System prevents deselection or warns until exactly one tool is selected."
+      },
+      {
+        "type": "action",
+        "description": "Select multiple tools in an exactly-one category."
+      },
+      {
+        "type": "assertion",
+        "description": "System restricts selection to only one tool."
+      },
+      {
+        "type": "action",
+        "description": "Select zero or one tool in a zero-or-one category."
+      },
+      {
+        "type": "assertion",
+        "description": "System allows zero or one selection without error."
+      },
+      {
+        "type": "action",
+        "description": "Attempt to select two or more tools in an at-most-one category."
+      },
+      {
+        "type": "assertion",
+        "description": "System restricts selection to at most one tool and shows validation."
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "Real-Time Compatibility Rules Engine Performance and Accuracy",
+    "description": "Ensure compatibility rules execute within performance targets (<=50ms laptop, <=100ms mobile) and detect conflicts, requirements, and synergies accurately.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Select various combinations of tools covering all categories and major compatibility rules."
+      },
+      {
+        "type": "assertion",
+        "description": "Compatibility evaluation finishes within 50ms on laptop and 100ms on mobile."
+      },
+      {
+        "type": "assertion",
+        "description": "Diagnostics show correct conflict, synergy, and requirement evaluations."
+      },
+      {
+        "type": "action",
+        "description": "Change selections rapidly to test Web Worker responsiveness."
+      },
+      {
+        "type": "assertion",
+        "description": "No UI freezes or delays during rule evaluation."
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "Compatibility Score Calculation and Visual Breakdown",
+    "description": "Validate compatibility score calculation with base, bonus, and penalty components, ensuring value range 0-100 and accurate visual breakdown.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Select tools that produce a base score of 50 with no bonuses or penalties."
+      },
+      {
+        "type": "assertion",
+        "description": "Displayed score is 50 and breakdown reflects no bonus or penalty."
+      },
+      {
+        "type": "action",
+        "description": "Select tools that generate positive synergy bonuses up to +40."
+      },
+      {
+        "type": "assertion",
+        "description": "Score updates correctly not exceeding 90 and bonuses are shown in breakdown."
+      },
+      {
+        "type": "action",
+        "description": "Select tools that generate penalties up to -70."
+      },
+      {
+        "type": "assertion",
+        "description": "Score decreases accordingly but does not drop below 0 and penalties are detailed."
+      },
+      {
+        "type": "action",
+        "description": "Combine bonuses and penalties for edge value testing."
+      },
+      {
+        "type": "assertion",
+        "description": "Final score is within 0-100 with accurate component representation."
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Smart Suggestions Engine Priority and Undo Functionality",
+    "description": "Verify smart suggestions update dynamically with High, Medium, and Low priorities and support dismissal with a 5-second undo option.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Make a selection triggering multiple smart suggestions of varying priorities."
+      },
+      {
+        "type": "assertion",
+        "description": "Suggestions are ranked and displayed according to priority tiers."
+      },
+      {
+        "type": "action",
+        "description": "Dismiss a suggestion and observe removal."
+      },
+      {
+        "type": "assertion",
+        "description": "Suggestion is removed immediately and undo option is presented."
+      },
+      {
+        "type": "action",
+        "description": "Activate undo within 5 seconds."
+      },
+      {
+        "type": "assertion",
+        "description": "Dismissed suggestion is restored correctly."
+      },
+      {
+        "type": "action",
+        "description": "Allow 5 seconds to lapse and verify no undo available."
+      },
+      {
+        "type": "assertion",
+        "description": "Undo option disappears and suggestion remains dismissed."
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Diagnostic System Severity Ranking and 'Fix it' Actions",
+    "description": "Ensure diagnostics display appropriate severity (error, warning, info, success) and 'Fix it' buttons apply automated resolutions.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Select tool combinations triggering errors, warnings, infos, and success diagnostics."
+      },
+      {
+        "type": "assertion",
+        "description": "All diagnostics are displayed with correct severity colors and icons."
+      },
+      {
+        "type": "action",
+        "description": "Click 'Fix it' button on an error diagnostic."
+      },
+      {
+        "type": "assertion",
+        "description": "Relevant tools are updated automatically to resolve the issue."
+      },
+      {
+        "type": "action",
+        "description": "Verify diagnostics update accordingly after fix."
+      },
+      {
+        "type": "assertion",
+        "description": "Error disappears or deescalates with no regressions."
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Recipe-Based Export Content and ZIP Packaging",
+    "description": "Validate exported ZIP archive contains all necessary production-ready files (package.json, .env.example, README.md, config files, export-log.json) with deterministic ordering and accurate merge results.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Select a complete valid toolstack and trigger export."
+      },
+      {
+        "type": "assertion",
+        "description": "Generated ZIP contains correct files as specified in the recipes."
+      },
+      {
+        "type": "action",
+        "description": "Extract files and verify formatting, merge strategies (create, append, patch) are applied correctly."
+      },
+      {
+        "type": "assertion",
+        "description": "Files reflect consistent deterministic ordering and accurate field merges."
+      },
+      {
+        "type": "action",
+        "description": "Open README.md and export-log.json to confirm content completeness."
+      },
+      {
+        "type": "assertion",
+        "description": "Documentation and logs match current selections and export details."
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Static Catalog Loader Versioning, Caching, and Refresh Behavior",
+    "description": "Check catalog loading respects versioning, 24-hour expiration, and that refresh clears cache and reloads correctly.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Load application first time to fetch current catalog version."
+      },
+      {
+        "type": "assertion",
+        "description": "Catalog is cached with correct version metadata."
+      },
+      {
+        "type": "action",
+        "description": "Simulate passing 24 hours and reload application."
+      },
+      {
+        "type": "assertion",
+        "description": "Cached catalog expires and reloads fresh data."
+      },
+      {
+        "type": "action",
+        "description": "Trigger manual catalog refresh."
+      },
+      {
+        "type": "assertion",
+        "description": "Cache is cleared and catalog is reloaded; user is notified."
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "UI Accessibility Compliance and Keyboard Navigation",
+    "description": "Verify interface meets WCAG 2.1 AA standards and supports full keyboard-only operation across all interactive elements.",
+    "category": "ui",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate all UI controls using keyboard (Tab, Shift+Tab, arrow keys, Enter, Space)."
+      },
+      {
+        "type": "assertion",
+        "description": "Focus order is logical and visible; all controls are reachable and operable."
+      },
+      {
+        "type": "action",
+        "description": "Use screen reader to verify ARIA labels, roles, and announcements."
+      },
+      {
+        "type": "assertion",
+        "description": "Screen reader announces correct context and control purposes."
+      },
+      {
+        "type": "action",
+        "description": "Check color contrast and visual cues against WCAG 2.1 AA thresholds."
+      },
+      {
+        "type": "assertion",
+        "description": "All UI elements meet minimum contrast requirements."
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "Error Boundaries and Worker Fallback Logic",
+    "description": "Validate graceful error handling including component error boundaries and fallback from Web Worker execution to main thread evaluation.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Introduce a runtime error in Rules Engine running inside Web Worker."
+      },
+      {
+        "type": "assertion",
+        "description": "Error boundary catches the error and fallback logic runs rules engine on main thread."
+      },
+      {
+        "type": "assertion",
+        "description": "User-facing error message is shown with retry option."
+      },
+      {
+        "type": "action",
+        "description": "Trigger retry from fallback UI."
+      },
+      {
+        "type": "assertion",
+        "description": "Rules evaluation succeeds or continues fallback if failure persists."
+      },
+      {
+        "type": "action",
+        "description": "Cause uncaught error in UI components."
+      },
+      {
+        "type": "assertion",
+        "description": "Error boundary displays fallback UI and does not crash entire app."
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "Local Storage Persistence and Offline Usage",
+    "description": "Confirm user selections and catalog cache are saved to localStorage, correctly restored after reload, and support offline workflows.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Make tool selections and force catalog load to cache."
+      },
+      {
+        "type": "action",
+        "description": "Reload the application."
+      },
+      {
+        "type": "assertion",
+        "description": "Previous selections and catalog data are restored from localStorage without server calls."
+      },
+      {
+        "type": "action",
+        "description": "Simulate offline mode by disabling network."
+      },
+      {
+        "type": "assertion",
+        "description": "Application loads and allows continuing work with cached data."
+      },
+      {
+        "type": "action",
+        "description": "Clear localStorage via app UI."
+      },
+      {
+        "type": "assertion",
+        "description": "Selections and cached catalog data are removed and interface resets."
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "Toast Notification Feedback for User Actions",
+    "description": "Verify toast notifications appear timely for critical user actions such as suggestion acceptance, data clearing, and catalog refresh with proper styling and dismiss behavior.",
+    "category": "ui",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Accept a smart suggestion."
+      },
+      {
+        "type": "assertion",
+        "description": "Toast notification appears confirming acceptance."
+      },
+      {
+        "type": "action",
+        "description": "Trigger catalog cache refresh."
+      },
+      {
+        "type": "assertion",
+        "description": "Toast notification informs user that refresh is complete."
+      },
+      {
+        "type": "action",
+        "description": "Clear user selections via UI."
+      },
+      {
+        "type": "assertion",
+        "description": "Toast notification appears acknowledging clearing action."
+      },
+      {
+        "type": "action",
+        "description": "Wait for toast auto-dismiss or manually dismiss."
+      },
+      {
+        "type": "assertion",
+        "description": "Toasts disappear cleanly without UI artifacts."
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "Responsive Layout Adaptation Across Device Sizes",
+    "description": "Ensure the UI adapts gracefully for mobile, tablet, and desktop screen sizes with correct layout, usability and no content overflow or clipping.",
+    "category": "ui",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Open application on mobile viewport."
+      },
+      {
+        "type": "assertion",
+        "description": "Layout is vertical, controls sized for touch, menu accessible."
+      },
+      {
+        "type": "action",
+        "description": "Resize to tablet viewport."
+      },
+      {
+        "type": "assertion",
+        "description": "Layout adjusts to grid with optimized spacing, category sections collapse/expand properly."
+      },
+      {
+        "type": "action",
+        "description": "Resize to desktop viewport."
+      },
+      {
+        "type": "assertion",
+        "description": "Full grid layout displays multiple columns, controls visible and not overlapping."
+      }
+    ]
+  }
+]

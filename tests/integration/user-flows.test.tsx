@@ -2,7 +2,12 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { StackBuilder } from '@/components/StackBuilder';
+import { SelectionsProvider } from '@/context/SelectionsContext';
+import { EvaluationProvider } from '@/context/EvaluationContext';
+import { SuggestionsProvider } from '@/context/SuggestionsContext';
+import { ExportProvider } from '@/context/ExportContext';
 import type { Tool, Category, Rule } from '@/types';
+import type { ReactNode } from 'react';
 
 // Mock catalog data
 const mockCategories: Category[] = [
@@ -124,6 +129,26 @@ vi.mock('@/lib/catalog-loader', () => ({
   hasCachedCatalog: vi.fn(() => false),
 }));
 
+// Test wrapper with all required providers
+function TestWrapper({ children }: { children: ReactNode }) {
+  return (
+    <SelectionsProvider>
+      <EvaluationProvider>
+        <SuggestionsProvider>
+          <ExportProvider>
+            {children}
+          </ExportProvider>
+        </SuggestionsProvider>
+      </EvaluationProvider>
+    </SelectionsProvider>
+  );
+}
+
+// Helper function to render with providers
+function renderWithProviders(ui: ReactNode) {
+  return render(<TestWrapper>{ui}</TestWrapper>);
+}
+
 describe('User Flow Integration Tests', () => {
   beforeEach(() => {
     // Clear localStorage before each test
@@ -133,7 +158,7 @@ describe('User Flow Integration Tests', () => {
   describe('Flow 1: Select tools → View diagnostics → Accept suggestion → Export', () => {
     it('should complete full flow successfully', async () => {
       const user = userEvent.setup();
-      render(<StackBuilder />);
+      renderWithProviders(<StackBuilder tools={mockTools} categories={mockCategories} rules={mockRules} />);
 
       // Wait for catalog to load
       await waitFor(() => {
@@ -197,7 +222,7 @@ describe('User Flow Integration Tests', () => {
   describe('Flow 2: Try to violate cardinality → See prevention → Select valid tool', () => {
     it('should prevent selecting multiple tools in exactly-one category', async () => {
       const user = userEvent.setup();
-      render(<StackBuilder />);
+      renderWithProviders(<StackBuilder tools={mockTools} categories={mockCategories} rules={mockRules} />);
 
       // Wait for catalog to load
       await waitFor(() => {
@@ -241,7 +266,7 @@ describe('User Flow Integration Tests', () => {
   describe('Flow 3: Select tool with requirement → See error → Click "Fix it" → Requirement satisfied', () => {
     it('should show error for missing requirement and allow fixing', async () => {
       const user = userEvent.setup();
-      render(<StackBuilder />);
+      renderWithProviders(<StackBuilder tools={mockTools} categories={mockCategories} rules={mockRules} />);
 
       // Wait for catalog to load
       await waitFor(() => {
@@ -307,7 +332,7 @@ describe('User Flow Integration Tests', () => {
       // Mock export function to capture output
       const mockExport = vi.fn();
       
-      render(<StackBuilder />);
+      renderWithProviders(<StackBuilder tools={mockTools} categories={mockCategories} rules={mockRules} onExport={mockExport} />);
 
       // Wait for catalog to load
       await waitFor(() => {
@@ -352,7 +377,7 @@ describe('User Flow Integration Tests', () => {
   describe('Additional user interactions', () => {
     it('should persist selections in localStorage', async () => {
       const user = userEvent.setup();
-      render(<StackBuilder />);
+      renderWithProviders(<StackBuilder tools={mockTools} categories={mockCategories} rules={mockRules} />);
 
       // Wait for catalog to load
       await waitFor(() => {
@@ -381,7 +406,7 @@ describe('User Flow Integration Tests', () => {
 
     it('should expand and collapse category sections', async () => {
       const user = userEvent.setup();
-      render(<StackBuilder />);
+      renderWithProviders(<StackBuilder tools={mockTools} categories={mockCategories} rules={mockRules} />);
 
       // Wait for catalog to load
       await waitFor(() => {
@@ -411,7 +436,7 @@ describe('User Flow Integration Tests', () => {
 
     it('should update compatibility score in real-time', async () => {
       const user = userEvent.setup();
-      render(<StackBuilder />);
+      renderWithProviders(<StackBuilder tools={mockTools} categories={mockCategories} rules={mockRules} />);
 
       // Wait for catalog to load
       await waitFor(() => {

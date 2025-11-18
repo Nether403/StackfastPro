@@ -13,3 +13,9 @@ export {
 export { makeRulesWorker, WorkerError } from './worker-wrapper';
 
 export type { RulesEngineWorker } from './worker-wrapper';
+
+export {
+  calculateScore,
+  applyCapabilityCompatCap,
+  validateScoreBreakdown,
+} from './score-calculator';

@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "project": "StackFast Full-Stack Builder",
+    "date": "2025-11-14",
+    "prepared_by": "Software Development Manager"
+  },
+  "product_overview": "StackFast is a client-side JavaScript tech stack builder that helps developers select compatible tools across multiple categories for modern web applications. It provides real-time compatibility scoring, intelligent suggestions, and exports production-ready project configurations based on curated recipes — all within an accessible and performant React UI.",
+  "core_goals": [
+    "Enable developers to easily select compatible tools from curated categories for full-stack JavaScript projects.",
+    "Provide real-time compatibility validation with detailed diagnostics and explainable scoring to inform user choices.",
+    "Offer context-aware, priority-ranked smart suggestions to enhance user tool selection.",
+    "Generate production-ready project configuration exports using deterministic, recipe-based templates.",
+    "Ensure a responsive, accessible, and user-friendly interface with persistent state and robust error handling.",
+    "Support offline usage through catalog caching and local storage persistence."
+  ],
+  "key_features": [
+    "Tool Selection System with 10 categories enforcing cardinality rules and real-time validation",
+    "Advanced Rules Engine evaluating 30+ compatibility rules with Web Worker performance optimization",
+    "Compatibility Scoring System with base, bonus, and penalty computation plus score breakdown visuals",
+    "Smart Suggestions Engine providing High/Medium/Low priority context-aware recommendations with undo feature",
+    "Diagnostic System displaying actionable, severity-ranked issues with fixes via 'Fix it' buttons",
+    "Recipe-Based Export System generating files like package.json, .env.example, README.md in ZIP format",
+    "TypeScript Recipe Definitions with deterministic ordering and merge strategies",
+    "Static Catalog Loader with versioning, 24-hour cache expiration, and refresh capabilities",
+    "Comprehensive Error Handling with fallbacks and user-facing recovery mechanisms",
+    "Toast Notifications for user feedback on critical actions",
+    "Reusable UI Component Library based on Radix UI and Tailwind CSS",
+    "Local Storage Persistence of user selections and catalog data",
+    "Mobile-first Responsive Layout adaptable to different device sizes"
+  ],
+  "user_flow_summary": [
+    "User selects tools across categories with interface enforcing category rules (exactly-one, at-most-one, zero-or-one).",
+    "Rules engine evaluates selection compatibility in real-time on a Web Worker and updates diagnostics and compatibility score.",
+    "User views detailed diagnostics indicating errors, warnings, or tips, with actionable CTAs to fix issues automatically.",
+    "Smart Suggestions are presented based on current selections with priority ranking; user can accept or dismiss suggestions with undo option.",
+    "Upon finalization, user triggers export generation producing a ZIP file containing project config files and documentation based on selected tools.",
+    "User can refresh the catalog to update tool data, triggering cache clearing and catalog reload.",
+    "System persists user selections and catalog data locally, allowing offline usage and resuming workflow."
+  ],
+  "validation_criteria": [
+    "Tool selection respects category cardinality without allowing invalid selections.",
+    "Compatibility rules execute within 50ms on laptops and 100ms on mobile devices.",
+    "Compatibility score correctly calculates base, bonus, and penalty values producing a 0-100 range.",
+    "Smart Suggestions accurately reflect current selection context and update dynamically.",
+    "Exports include all required files with deterministic recipe ordering and accurate merge strategies.",
+    "Catalog loading and caching respect version and 24-hour expiration, refresh triggers cache clearance.",
+    "UI is fully accessible (WCAG 2.1 AA), keyboard navigable, and responsive across devices.",
+    "Error boundaries capture exceptions with fallback UI and worker fallback logic works reliably.",
+    "Persistent storage properly saves and restores user selections and catalog cache.",
+    "Toast notifications provide clear feedback for user actions like suggestion acceptance and catalog refresh."
+  ],
+  "code_summary": {
+    "tech_stack": [
+      "TypeScript",
+      "React 18",
+      "Vite",
+      "Tailwind CSS",
+      "Zod",
+      "Vitest",
+      "React Testing Library",
+      "Web Workers",
+      "JSZip"
+    ],
+    "features": [
+      {
+        "name": "Tool Selection System",
+        "description": "Allows users to select tools from 10 categories (Frontend, Runtime, Hosting, Database, ORM, Auth, Payments, Email, Storage, Styling) with cardinality enforcement and real-time validation",
+        "files": [
+          "src/components/StackBuilder.tsx",
+          "src/components/CategorySection.tsx",
+          "src/components/ToolSelector.tsx",
+          "src/hooks/useStackSelection.ts",
+          "src/context/SelectionsContext.tsx"
+        ]
+      },
+      {
+        "name": "Rules Engine",
+        "description": "Evaluates 30+ compatibility rules in real-time using Web Workers for performance. Supports conflict detection, synergy identification, requirement validation, and capability compatibility checking",
+        "files": [
+          "src/engine/rules-engine.ts",
+          "src/engine/rules-engine.worker.ts",
+          "src/engine/score-calculator.ts",
+          "src/engine/evaluate-with-fallback.ts",
+          "src/engine/worker-wrapper.ts",
+          "src/hooks/useRulesEngine.ts",
+          "src/context/EvaluationContext.tsx"
+        ]
+      },
+      {
+        "name": "Compatibility Scoring System",
+        "description": "Calculates compatibility scores (0-100) based on diagnostics with base 50, max +40 bonus, max -70 penalty. Includes score breakdown visualization with bonuses and penalties",
+        "files": [
+          "src/engine/score-calculator.ts",
+          "src/components/CompatibilityScore.tsx"
+        ]
+      },
+      {
+        "name": "Smart Suggestions Engine",
+        "description": "Provides context-aware tool recommendations based on current selections with priority levels (High, Medium, Low). Includes suggestion dismissal with 5-second undo functionality",
+        "files": [
+          "src/data/suggestions.ts",
+          "src/components/SmartSuggestion.tsx",
+          "src/hooks/useSuggestions.ts",
+          "src/context/SuggestionsContext.tsx"
+        ]
+      },
+      {
+        "name": "Diagnostic System",
+        "description": "Displays real-time compatibility diagnostics with severity levels (error, warning, info, success) and actionable CTAs. Includes 'Fix it' buttons for automated issue resolution",
+        "files": [
+          "src/components/DiagnosticList.tsx",
+          "src/types/diagnostic.ts"
+        ]
+      },
+      {
+        "name": "Export System",
+        "description": "Generates working project configurations using recipe-based templates. Exports include package.json, .env.example, README.md, config files, and export-log.json in ZIP format",
+        "files": [
+          "src/lib/export-generator.ts",
+          "src/lib/recipe-matcher.ts",
+          "src/lib/archive-generator.ts",
+          "src/lib/export-log-generator.ts",
+          "src/components/ExportDialog.tsx",
+          "src/hooks/useExport.ts",
+          "src/context/ExportContext.tsx"
+        ]
+      },
+      {
+        "name": "Recipe System",
+        "description": "TypeScript-based recipe definitions for generating project configurations. Includes deterministic recipe ordering and merge strategies (create, append, patch)",
+        "files": [
+          "src/data/recipes/index.ts",
+          "src/data/recipes/nextjs-base.ts",
+          "src/data/recipes/nextjs-prisma-postgres.ts",
+          "src/data/recipes/nextjs-clerk.ts",
+          "src/data/recipes/stripe-integration.ts",
+          "src/types/recipe.ts"
+        ]
+      },
+      {
+        "name": "Template System",
+        "description": "Generates export files including package.json, .env.example, README.md, and config files with proper formatting and merge strategies",
+        "files": [
+          "src/templates/package-json.ts",
+          "src/templates/env-example.ts",
+          "src/templates/readme.ts",
+          "src/templates/config-files/index.ts"
+        ]
+      },
+      {
+        "name": "Catalog Loader",
+        "description": "Loads and caches static catalog data (tools, categories, rules) from JSON files with 24-hour cache expiration and version management",
+        "files": [
+          "src/lib/catalog-loader.ts",
+          "src/types/catalog.ts",
+          "public/catalog/v1/manifest.json",
+          "public/catalog/v1/tools.json",
+          "public/catalog/v1/categories.json",
+          "public/catalog/v1/rules.json"
+        ]
+      },
+      {
+        "name": "Category Management",
+        "description": "Manages 10 tool categories with cardinality rules (exactly-one, at-most-one, zero-or-one), expansion/collapse state, and required/optional designation",
+        "files": [
+          "src/components/CategorySection.tsx",
+          "src/types/category.ts"
+        ]
+      },
+      {
+        "name": "Error Handling",
+        "description": "Comprehensive error boundaries for graceful error recovery, Worker error fallback to main thread, and user-facing error messages with retry functionality",
+        "files": [
+          "src/components/ErrorBoundary.tsx",
+          "src/engine/evaluate-with-fallback.ts"
+        ]
+      },
+      {
+        "name": "Toast Notifications",
+        "description": "User feedback system for actions like suggestion acceptance, data clearing, and catalog refresh using Radix UI Toast",
+        "files": [
+          "src/hooks/use-toast.ts",
+          "src/components/ui/toaster.tsx",
+          "src/components/ui/toast.tsx"
+        ]
+      },
+      {
+        "name": "UI Components Library",
+        "description": "Reusable UI components built with Radix UI primitives and Tailwind CSS including buttons, dialogs, collapsibles, tooltips, and toasts",
+        "files": [
+          "src/components/ui/button.tsx",
+          "src/components/ui/dialog.tsx",
+          "src/components/ui/collapsible.tsx",
+          "src/components/ui/tooltip.tsx",
+          "src/components/ui/toast.tsx",
+          "src/components/ui/toaster.tsx"
+        ]
+      },
+      {
+        "name": "Local Storage Persistence",
+        "description": "Persists user selections and catalog cache in browser localStorage with clear functionality",
+        "files": [
+          "src/hooks/useStackSelection.ts",
+          "src/lib/catalog-loader.ts"
+        ]
+      },
+      {
+        "name": "Responsive Layout",
+        "description": "Mobile-first responsive design with grid layout adapting to mobile, tablet, and desktop viewports",
+        "files": [
+          "src/components/StackBuilder.tsx",
+          "src/index.css",
+          "tailwind.config.js"
+        ]
+      }
+    ]
+  }
+}

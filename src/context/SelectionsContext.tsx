@@ -1,5 +1,10 @@
-import { createContext, useContext, useState, useCallback, useMemo, ReactNode } from 'react';
+import { createContext, useContext, useState, useCallback, useMemo, useEffect, ReactNode } from 'react';
 import type { Tool, ToolId, CategoryId } from '@/types';
+
+/**
+ * LocalStorage key for persisting selections
+ */
+const STORAGE_KEY = 'stackfast-selections';
 
 /**
  * Selections state interface
@@ -35,13 +40,59 @@ export interface SelectionsProviderProps {
 }
 
 /**
+ * Load selections from localStorage (client-side only)
+ */
+function loadSelectionsFromStorage(): Map<CategoryId, Tool> {
+  // Guard localStorage access (SSR safety)
+  if (typeof window === 'undefined') {
+    return new Map();
+  }
+  
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (!stored) {
+      return new Map();
+    }
+    
+    const parsed = JSON.parse(stored) as Array<[CategoryId, Tool]>;
+    return new Map(parsed);
+  } catch (error) {
+    console.warn('[SelectionsContext] Failed to load from localStorage:', error);
+    return new Map();
+  }
+}
+
+/**
+ * Save selections to localStorage (client-side only)
+ */
+function saveSelectionsToStorage(selections: Map<CategoryId, Tool>): void {
+  // Guard localStorage access (SSR safety)
+  if (typeof window === 'undefined') {
+    return;
+  }
+  
+  try {
+    const serialized = JSON.stringify(Array.from(selections.entries()));
+    localStorage.setItem(STORAGE_KEY, serialized);
+  } catch (error) {
+    console.warn('[SelectionsContext] Failed to save to localStorage:', error);
+  }
+}
+
+/**
  * SelectionsProvider component
- * Manages tool selection state across categories
+ * Manages tool selection state across categories with localStorage persistence
  */
 export function SelectionsProvider({ children, initialSelections }: SelectionsProviderProps) {
-  const [selectedTools, setSelectedTools] = useState<Map<CategoryId, Tool>>(
-    initialSelections ?? new Map()
-  );
+  const [selectedTools, setSelectedTools] = useState<Map<CategoryId, Tool>>(() => {
+    // Load from localStorage on mount, or use initialSelections
+    return initialSelections ?? loadSelectionsFromStorage();
+  });
+
+  // Persist selections to localStorage whenever they change
+  useEffect(() => {
+    saveSelectionsToStorage(selectedTools);
+  }, [selectedTools]);
 
   const selectTool = useCallback((tool: Tool) => {
     setSelectedTools((prev) => {
@@ -116,3 +167,8 @@ export function useSelectionsContext(): SelectionsContextValue {
   }
   return context;
 }
+
+/**
+ * Alias for useSelectionsContext (shorter name for convenience)
+ */
+export const useSelections = useSelectionsContext;

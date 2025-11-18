@@ -1,6 +1,7 @@
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Badge } from '@/components/ui/badge';
+import { ToolSelector } from './ToolSelector';
 import type { Category } from '@/types/category';
 import type { Tool } from '@/types/tool';
 import type { Diagnostic } from '@/types/diagnostic';
@@ -112,7 +113,7 @@ export function CategorySection({
           <div
             role="radiogroup"
             aria-labelledby={`category-${category.id}-label`}
-            className="space-y-2"
+            className="space-y-3"
           >
             <span id={`category-${category.id}-label`} className="sr-only">
               Select a {category.name}
@@ -126,33 +127,12 @@ export function CategorySection({
 
               return (
                 <div key={tool.id} className="space-y-2">
-                  <label
-                    className={`
-                      flex items-start gap-3 p-3 rounded-md border cursor-pointer
-                      transition-colors
-                      ${isSelected 
-                        ? 'border-primary bg-primary/5' 
-                        : 'border-border hover:border-primary/50 hover:bg-accent/50'
-                      }
-                    `}
-                  >
-                    <input
-                      type="radio"
-                      name={`category-${category.id}`}
-                      value={tool.id}
-                      checked={isSelected}
-                      onChange={() => onSelect(tool)}
-                      className="mt-1 h-4 w-4 text-primary focus:ring-2 focus:ring-primary focus:ring-offset-2"
-                      aria-describedby={toolDiagnostics.length > 0 ? `tool-${tool.id}-diagnostics` : undefined}
-                    />
-                    
-                    <div className="flex-1 min-w-0">
-                      <div className="font-medium">{tool.name}</div>
-                      <div className="text-sm text-muted-foreground mt-1">
-                        {tool.description}
-                      </div>
-                    </div>
-                  </label>
+                  <ToolSelector
+                    tool={tool}
+                    isSelected={isSelected}
+                    onSelect={onSelect}
+                    name={`category-${category.id}`}
+                  />
 
                   {/* Inline diagnostics for this tool */}
                   {toolDiagnostics.length > 0 && (
